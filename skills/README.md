@@ -16,3 +16,4 @@ Read [AUTHORING.md](AUTHORING.md) before you add or change a skill. [AUDIT.md](A
 | `/project-doc` | Scope a project in a written doc, and make the architectural decisions, before any code. |
 | `/scilla-mode` | Route a bug, a live or captured diagnosis, or a behavior-preserving refactor through one playbook. |
 | `/socratic-tutor` | Teach a topic to mastery with a diagnostic, one question at a time, a skill map, and a final assessment. |
+| `/design-kickoff` | Start a design system in Paper from a link, then stop before applying it. |

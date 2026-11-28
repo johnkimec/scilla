@@ -9,7 +9,7 @@ You install the skills into the project you are building. You then type a comman
 Open a terminal in the fresh project, not in this repo.
 
 ```bash
-npx skills add johnkimec/scilla#v0.2.0 --agent cursor -y
+npx skills add johnkimec/scilla#v0.3.0 --agent cursor -y
 ```
 
 That installs every skill for Cursor. Swap `cursor` for `claude-code` or `codex` if that is the agent you use.
@@ -17,16 +17,16 @@ That installs every skill for Cursor. Swap `cursor` for `claude-code` or `codex`
 One skill only:
 
 ```bash
-npx skills add johnkimec/scilla#v0.2.0 --skill project-doc --agent cursor -y
+npx skills add johnkimec/scilla#v0.3.0 --skill project-doc --agent cursor -y
 ```
 
 Every project on this machine:
 
 ```bash
-npx skills add johnkimec/scilla#v0.2.0 -g --agent cursor -y
+npx skills add johnkimec/scilla#v0.3.0 -g --agent cursor -y
 ```
 
-The `#v0.2.0` part pins this release. A later push to the repo will not change what you installed.
+The `#v0.3.0` part pins this release. A later push to the repo will not change what you installed.
 
 Start a new agent chat after installing. An old chat will not see the new skills.
 
@@ -36,15 +36,16 @@ Use them in this order on a new project.
 
 1. `/project-doc` before any design or code. This can take several sessions.
 2. Build only after that doc says `approved`.
-3. `/build-from-example` when a working example already exists for the thing you are building.
-4. `/walkthrough` when you are lost in code that already exists.
-5. `/compound` at the end of a task, when the task taught you a fact the next task will need.
-6. `/create-verification-skill` once the system actually runs and you want a scripted way to prove it.
-7. `/maintain-verification-skill` later, when the system has changed and the verification notes may be stale.
-8. `/deepen` when you have a task prompt and want a deeper version of it, not a bigger one, before the agent starts the work.
-9. `/scilla-mode` when something is broken, you have a trace or a live symptom, or you want to change structure without changing behavior.
-10. `/eval` only when you are changing a skill or a prompt and you want to know whether agents behave differently. Skip it while you are building the product.
-11. `/socratic-tutor` when you want to be taught a topic until you can do it. Skip it while you are building the product.
+3. `/design-kickoff` when you have an inspiration link and want a design system in Paper, before any screen.
+4. `/build-from-example` when a working example already exists for the thing you are building.
+5. `/walkthrough` when you are lost in code that already exists.
+6. `/compound` at the end of a task, when the task taught you a fact the next task will need.
+7. `/create-verification-skill` once the system actually runs and you want a scripted way to prove it.
+8. `/maintain-verification-skill` later, when the system has changed and the verification notes may be stale.
+9. `/deepen` when you have a task prompt and want a deeper version of it, not a bigger one, before the agent starts the work.
+10. `/scilla-mode` when something is broken, you have a trace or a live symptom, or you want to change structure without changing behavior.
+11. `/eval` only when you are changing a skill or a prompt and you want to know whether agents behave differently. Skip it while you are building the product.
+12. `/socratic-tutor` when you want to be taught a topic until you can do it. Skip it while you are building the product.
 
 `/project-doc` can also start on its own when you say you are starting a project or a design. `/socratic-tutor` can also start when you say "teach me", "tutor me", "quiz me", "drill me", or "help me master". The other commands start when you type them.
 
@@ -71,6 +72,22 @@ Status stays `draft` until you say "mark it in review" or "this is approved." On
 **Coming back another day.** Open a new chat and type `/project-doc continue docs/<project-name>.md`. The new chat does not remember the old one. The file does. The agent reads it, tells you the phase and what is still open, and continues there. Commit the doc when you stop for the day so the file is not only in your working copy.
 
 **You get:** `docs/<project-name>.md`, and a short rule in `AGENTS.md`.
+
+## `/design-kickoff`
+
+Starts a design system in Paper from a page you bring, then stops before any screen.
+
+**Use it when** you have a link whose look you want turned into a system. Skip it when a system already exists and you want to revise it, apply it, or explore with it. Skip it when you are still deciding what the product is. That is `/project-doc`.
+
+**You type:** `/design-kickoff` and the link. Example: `/design-kickoff https://example.com`
+
+**The agent does:** Opens the page in agent-browser and scrolls the whole page. It builds the first design system in Paper from that page: tokens, and one sheet that shows them. It writes a `## Design system` note into `AGENTS.md` at the project root, naming the Paper file. Then it stops.
+
+**You need:** The agent-browser MCP and the Paper MCP, both connected.
+
+**You do:** Bring the link. After it stops, leave comments on the system in Paper. Say when you want it applied. The first application is a paste of the system onto the screen.
+
+**You get:** A Paper file with the system, and a note in `AGENTS.md`. You do not get a screen.
 
 ## `/build-from-example`
 
