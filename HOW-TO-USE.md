@@ -36,16 +36,17 @@ Use them in this order on a new project.
 
 1. `/project-doc` before any design or code. This can take several sessions.
 2. Build only after that doc says `approved`.
-3. `/design-kickoff` when you have an inspiration link and want a design system in Paper, before any screen.
-4. `/build-from-example` when a working example already exists for the thing you are building.
-5. `/walkthrough` when you are lost in code that already exists.
-6. `/compound` at the end of a task, when the task taught you a fact the next task will need.
-7. `/create-verification-skill` once the system actually runs and you want a scripted way to prove it.
-8. `/maintain-verification-skill` later, when the system has changed and the verification notes may be stale.
-9. `/deepen` when you have a task prompt and want a deeper version of it, not a bigger one, before the agent starts the work.
-10. `/scilla-mode` when something is broken, you have a trace or a live symptom, or you want to change structure without changing behavior.
-11. `/eval` only when you are changing a skill or a prompt and you want to know whether agents behave differently. Skip it while you are building the product.
-12. `/socratic-tutor` when you want to be taught a topic until you can do it. Skip it while you are building the product.
+3. `/grill-with-docs` to stress-test a change in a repo (and leave `GLOSSARY.md`) before building it. `/grill-me` for the same interview with no files, or outside a repo.
+4. `/design-kickoff` when you have an inspiration link and want a design system in Paper, before any screen.
+5. `/build-from-example` when a working example already exists for the thing you are building.
+6. `/walkthrough` when you are lost in code that already exists.
+7. `/compound` at the end of a task, when the task taught you a fact the next task will need.
+8. `/create-verification-skill` once the system actually runs and you want a scripted way to prove it.
+9. `/maintain-verification-skill` later, when the system has changed and the verification notes may be stale.
+10. `/deepen` when you have a task prompt and want a deeper version of it, not a bigger one, before the agent starts the work.
+11. `/scilla-mode` when something is broken, you have a trace or a live symptom, or you want to change structure without changing behavior.
+12. `/eval` only when you are changing a skill or a prompt and you want to know whether agents behave differently. Skip it while you are building the product.
+13. `/socratic-tutor` when you want to be taught a topic until you can do it. Skip it while you are building the product.
 
 `/project-doc` can also start on its own when you say you are starting a project or a design. `/socratic-tutor` can also start when you say "teach me", "tutor me", "quiz me", "drill me", or "help me master". The other commands start when you type them.
 
@@ -72,6 +73,34 @@ Status stays `draft` until you say "mark it in review" or "this is approved." On
 **Coming back another day.** Open a new chat and type `/project-doc continue docs/<project-name>.md`. The new chat does not remember the old one. The file does. The agent reads it, tells you the phase and what is still open, and continues there. Commit the doc when you stop for the day so the file is not only in your working copy.
 
 **You get:** `docs/<project-name>.md`, and a short rule in `AGENTS.md`.
+
+## `/grill-me`
+
+Stress-tests a plan or idea in interview rounds until assumptions are settled. Writes no files.
+
+**Use it when** you have an idea or change worth taking seriously and want to pressure-test it before acting. Skip it when you want the work done now. A whole new product with phases and an approval gate is `/project-doc`. A deeper prompt with no interview is `/deepen`. A repo change that should leave `GLOSSARY.md` is `/grill-with-docs`.
+
+**You type:** `/grill-me` and the idea. Example: `/grill-me Should this API be sync or async?`
+
+**The agent does:** Maps the subject as a design tree. Asks every question whose prerequisites you have already settled, in one round, each with a recommended answer. Waits for your answers, then asks the next round. Looks up facts itself. Stops when nothing is left assumed, and asks you to confirm a shared understanding before doing anything.
+
+**You do:** Answer by number. Push back when a question is wrong or the scope drifts. Say "I don't know" when you mean it.
+
+**You get:** A clearer plan in the chat. No new files.
+
+## `/grill-with-docs`
+
+Same grilling interview in a repo. Writes `GLOSSARY.md` as terms settle, and rare ADRs for hard-to-reverse trade-offs.
+
+**Use it when** you are in a working tree and want the interview to leave vocabulary (and maybe an ADR) on disk. Skip it when you want no files (`/grill-me`), or when you are scoping a whole new product (`/project-doc`).
+
+**You type:** `/grill-with-docs` and the change. Example: `/grill-with-docs Align on how cancellations work in this codebase.`
+
+**The agent does:** Runs the same round-based interview as `/grill-me`. Challenges fuzzy terms against the glossary, checks claims against the code, and updates `GLOSSARY.md` term by term. Offers an ADR under `docs/adr/` only when the decision is hard to reverse, surprising without context, and a real trade-off. Stops for your confirmation before implementing.
+
+**You do:** Same as `/grill-me`. Read any glossary or ADR lines it writes.
+
+**You get:** A sharper shared understanding, usually a leaner `GLOSSARY.md`, and sometimes zero ADRs (that is normal).
 
 ## `/design-kickoff`
 
@@ -123,11 +152,11 @@ Explains a codebase in one document, in order, with every code snippet printed b
 
 After a task, saves one lasting lesson into `AGENTS.md` so the next agent starts with it.
 
-**Use it when** a finished task revealed a command, a path, or a constraint that already caused a wrong change. Skip it when all you have is status or "here is where we stopped."
+**Use it when** a finished task revealed a command, a path, or a constraint that already caused a wrong change. Skip it when all you have is status or "here is where we stopped." A full session brief for another chat is not this skill: stay in the chat, or point a new chat at an artifact path already on disk.
 
 **You type:** `/compound` at the end of the task.
 
-**The agent does:** Keeps one concrete sentence. Writes it to `AGENTS.md` at the repo root, or to a subdirectory `AGENTS.md` when the lesson is only true there. If the file already says it, it leaves the file alone. If there is no lasting lesson, it says so and stops. It does not create a skill or any other file.
+**The agent does:** Keeps one concrete sentence. Prefers a path or URL over pasting long detail. Redacts secrets. Writes it to `AGENTS.md` at the repo root, or to a subdirectory `AGENTS.md` when the lesson is only true there. If the file already says it, it leaves the file alone. If there is no lasting lesson, it says so and stops. It does not create a skill or any other file.
 
 **You do:** Read the sentence it quotes back. If it saved a status update instead of a fact the next task needs, say so.
 
@@ -165,7 +194,7 @@ Checks the feature map against the current system and drives every mapped behavi
 
 Rewrites a task into a deeper version of the same job, not a bigger one.
 
-**Use it when** you already have a prompt or task and want the professional cut before the agent starts. Skip it when you only want more features or a longer todo list.
+**Use it when** you already have a prompt or task and want the professional cut before the agent starts. Skip it when you only want more features or a longer todo list. Stress-testing a plan with an interview is `/grill-me`.
 
 **You type:** `/deepen` and the task. Example: `/deepen Write a summary of this paper.`
 

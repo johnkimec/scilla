@@ -27,6 +27,7 @@ These are other skills. Name the skill and stop:
 
 - A design system in Paper, started from a link, before any screen → `/design-kickoff`
 - A new project or design, or new behavior before `docs/<project-name>.md` is `approved` → `/project-doc`
+- Stress-test a plan or idea before acting → `/grill-me`; same interview that leaves `GLOSSARY.md` → `/grill-with-docs`
 - How existing code works → `/walkthrough`
 - Deepen a prompt before work → `/deepen`
 - Whether a skill or prompt change alters what agents do → `/eval`

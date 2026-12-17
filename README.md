@@ -43,6 +43,8 @@ Replace `v0.3.0` with the tag on the badge. On the one-skill and global commands
 | `/compound` | After a task, write one lasting project lesson into `AGENTS.md` for the next agent. |
 | `/eval` | Run a blinded check of whether a skill or prompt change actually changes what agents do. |
 | `/deepen` | Rewrite a task into a deeper version, not a bigger one, before work starts. |
+| `/grill-me` | Stress-test a plan or idea in interview rounds until assumptions are settled. No files. |
+| `/grill-with-docs` | Same grilling in a repo, writing `GLOSSARY.md` and rare ADRs as terms and hard decisions settle. |
 | `/project-doc` | Scope a project in a written doc, and make the architectural decisions, before any code. |
 | `/scilla-mode` | Route a bug, a live or captured diagnosis, or a behavior-preserving refactor through one playbook. |
 | `/socratic-tutor` | Teach a topic to mastery with a diagnostic, one question at a time, a skill map, and a final assessment. |
@@ -56,3 +58,4 @@ The rules for writing a skill are in [skills/AUTHORING.md](skills/AUTHORING.md).
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
 - [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) by Simon Willison.
 - [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) by Jane Street.
+- [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs) from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock.

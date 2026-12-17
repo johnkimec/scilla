@@ -4,6 +4,8 @@ Reviewed 2026-11-13 against `main` at `e1c14ab` (the merge that added `socratic-
 
 `design-kickoff` was added 2026-11-27. It is in the counts table. It has not been through the review below.
 
+`grill-me` and `grill-with-docs` were added 2026-12-17 from [mattpocock/skills](https://github.com/mattpocock/skills), adapted as self-contained skills (interview inlined; no Skill-tool chaining). They are in the counts table. They have not been through the review below. `compound` picked up handoff-adjacent rules (reference-don't-duplicate, redact secrets, not a session dump) in the same pass.
+
 ## Done
 
 Implemented 2026-11-14. `disable-model-invocation: true` is still set on the eight slash commands, for Cursor.
@@ -23,7 +25,7 @@ Implemented 2026-11-14. `disable-model-invocation: true` is still set on the eig
 
 ## Leave as they are
 
-`compound`, `deepen`, and `build-from-example` stay short. Their 2026-11-14 edit is the description boundary only. The steps were not rewritten. `socratic-tutor` was already the description to copy and was not changed. `scilla-mode`'s playbooks were not changed. None of the ten skills in that review is over 500 lines. `design-kickoff` is also under 500 lines.
+`compound`, `deepen`, and `build-from-example` stay short. Their 2026-11-14 edit is the description boundary only. The steps were not rewritten except `compound`'s 2026-12-17 handoff-adjacent lines. `socratic-tutor` was already the description to copy and was not changed. `scilla-mode`'s playbooks were not changed. None of the skills in that review is over 500 lines. `design-kickoff`, `grill-me`, and `grill-with-docs` are also under 500 lines.
 
 ## Counts
 
@@ -32,12 +34,14 @@ Implemented 2026-11-14. `disable-model-invocation: true` is still set on the eig
 | `build-from-example` | 21 | No | 335 | — |
 | `compound` | 19 | No | 319 | — |
 | `create-verification-skill` | 64 | No | 439 | `references/feature-map-example/`, `scripts/check-feature-map.py` |
-| `deepen` | 19 | No | 325 | — |
+| `deepen` | 19 | No | 379 | — |
 | `design-kickoff` | 32 | No | 403 | — |
 | `eval` | 51 | No | 289 | `LICENSE`, `scripts/scan-blind.py` |
+| `grill-me` | 19 | No | 342 | `references/grilling.md` |
+| `grill-with-docs` | 35 | No | 388 | `references/grilling.md`, `glossary-format.md`, `adr-format.md` |
 | `maintain-verification-skill` | 63 | No | 321 | `scripts/check-feature-map.py` |
-| `project-doc` | 115 | Yes | 330 | `template.md` |
-| `scilla-mode` | 43 | No | 279 | 4 playbooks, 12–14 lines each |
+| `project-doc` | 115 | Yes | 441 | `template.md` |
+| `scilla-mode` | 44 | No | 279 | 4 playbooks, 12–14 lines each |
 | `socratic-tutor` | 72 | Yes | 300 | `LICENSE` |
 | `walkthrough` | 23 | No | 208 | — |
 

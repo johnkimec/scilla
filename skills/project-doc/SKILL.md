@@ -1,6 +1,6 @@
 ---
 name: project-doc
-description: "Write a project doc with the user before any design is settled or any code is written: problem and scope, breakdown, decisions the user makes, then an implementation plan. Use for /project-doc, when starting a new project or design, when scoping a project before building, or when returning to an in-progress project doc in docs/."
+description: "Write a project doc with the user before any design is settled or any code is written: problem and scope, breakdown, decisions the user makes, then an implementation plan. Use for /project-doc, when starting a new project or design, when scoping a project before building, or when returning to an in-progress project doc in docs/. Stress-testing one change, or writing GLOSSARY.md, is /grill-with-docs. A README or code tour is /walkthrough."
 ---
 
 # Project doc
